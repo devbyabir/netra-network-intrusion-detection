@@ -21,7 +21,7 @@ with st.sidebar:
     page = st.radio("Navigation", tuple(pages), key="preview_page")
     theme = st.radio("Appearance", ("Dark", "Light"), horizontal=True, key="preview_theme")
     st.divider()
-    st.caption("Illustrative fixtures only · IP-1")
+    st.caption("Illustrative data only")
 
 palette = PALETTES[theme]
 apply_theme(palette)

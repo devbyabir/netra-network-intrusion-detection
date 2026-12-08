@@ -275,7 +275,7 @@ a 60/20/20 split.
 - **Single-feature separation** shows only one-column signal, not combined effects.
 - **The audit covers this dataset only.** It says nothing about real-world traffic.
 
-## 12. Addendum after the Milestone 2 review (2026-11-05)
+## 12. Dataset audit addendum (2026-11-05)
 
 Sections above are preserved as the original audit record. These later findings update them.
 Evidence is in [label_review.md](label_review.md).

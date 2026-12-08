@@ -1,10 +1,10 @@
 # Preprocessing and Experimental Design
 
-**Status:** implemented in Milestone 3, and conditionally approved in the Milestone 3 review.
+**Status:** implemented and accepted subject to the study conditions.
 Numbers come from run `20261104T165700Z`, shown in full in the generated split tables.
 Model results are in [m4_result_tables.md](m4_result_tables.md).
 
-## 1. Approved decisions
+## 1. Design decisions
 
 | Topic | Decision |
 |---|---|

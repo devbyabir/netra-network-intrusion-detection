@@ -5,7 +5,7 @@
 These tables are a separate version. M5's original results are preserved in `results/m5/` and
 `docs/m5_result_tables.md`. Friday is development and diagnostic data. The 1% target is a
 provisional project target, pending verification against the instructor's guideline and the
-approved proposal.
+study proposal.
 
 Rates are means over seeds, with standard deviation when there is more than one seed.
 
@@ -23,7 +23,7 @@ Lookalike scope: 1,129 is the whole-week count, and 130 is its Friday subset. Fr
 130, and those flows stay under Dataset-labelled Benign. All 644 reverse flows are on Friday.
 Training labels did not change.
 
-Coverage: the second reproducibility gate tested 33 of 287 jobs, including all 23 Logistic
+Coverage: the second reproducibility test tested 33 of 287 jobs, including all 23 Logistic
 Regression jobs. All 276 binary jobs reproduced identically across two full v2 runs. The 11
 multiclass jobs were not rescored.
 

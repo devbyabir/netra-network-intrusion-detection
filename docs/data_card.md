@@ -27,7 +27,7 @@
 
 ### Which release this is
 
-**Accepted in the Milestone 2 review:** the CNS 2022 improved CIC-IDS-2017 release by Liu,
+**Dataset selected for the study:** the CNS 2022 improved CIC-IDS-2017 release by Liu,
 Engelen, Lynar, Essam and Joosen. No other version may be substituted.
 
 Two works from this research group are involved:

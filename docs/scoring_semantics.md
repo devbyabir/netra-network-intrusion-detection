@@ -1,8 +1,8 @@
 # Scoring Semantics and Threshold Ties
 
-**Status:** the first gate failed on Logistic Regression. The study adopted a fixed-order scoring
-method for that model, and a stricter second gate then passed on all 33 jobs. Raw results:
-`results/review/tie_investigation.json` (first gate, unchanged), `results/review/linear_candidate.json`
+**Status:** the first verification test failed on Logistic Regression. The study adopted a fixed-order scoring
+method for that model, and a stricter second verification test then passed on all 33 jobs. Raw results:
+`results/review/tie_investigation.json` (first verification test, unchanged), `results/review/linear_candidate.json`
 and `results/review/gate2_investigation.json`. M5 results are unchanged.
 
 ## 1. The problem
@@ -21,9 +21,9 @@ order. Scores then differ in the last bit, and a flow tied with a threshold can 
   deterministic scoring needs recomputed thresholds, saved as a separate version.
 - **Row order must not matter.** A flow's score cannot depend on its position or batch.
 
-## 3. First gate
+## 3. First verification test
 
-This section records the first gate as it ran. It failed, and the record stays unchanged.
+This section records the first verification test as it ran. It failed, and the record stays unchanged.
 These runs show behaviour on this machine with these library versions, and nothing wider.
 Each of 12 jobs ran 5 repeats at 1, 4 and all threads, in separate processes, giving 15 runs of the
 chosen method per job. Each process set its thread limits before numerical libraries loaded.
@@ -82,18 +82,18 @@ The last rows show why the rule must be explicit. Under `>=`, a constant model f
 
 The method is named `fixed_order_linear` in every result. It starts from the intercept and adds
 feature terms one at a time, in column order. The candidate test below came first, and the study team
-then approved adoption. It replaces no M5 result: M5 stays as saved, and v2 is a separate version.
+then adopted the method. It replaces no M5 result: M5 stays as saved, and v2 is a separate version.
 
 | Job | Runs | Identical | Row order and batches | Largest difference from library | FP |
 |---|---:|---|---|---:|---:|
 | Core `friday_calibrated` | 15 | Yes | Pass | 2.7 × 10^-14 | 19 |
 | `leave_out_dos_and_ddos` | 15 | Yes | Pass | 6.2 × 10^-15 | 2,022 |
 
-## 7. Second gate
+## 7. Second verification test
 
-The second gate ran from scratch in `nids.review.gate`, with tolerances fixed in
+The second verification test ran from scratch in `nids.review.gate`, with tolerances fixed in
 `configs/scoring_review.toml` before it ran. It covered all 23 Logistic Regression jobs, including
-the one multiclass job, and the other 10 jobs from the first gate. Each job ran 5 repeats at 1, 4 and
+the one multiclass job, and the other 10 jobs from the first verification test. Each job ran 5 repeats at 1, 4 and
 all threads, giving 15 runs. Row order and batch checks ran on **all 33 jobs at every thread setting**:
 one seeded shuffle, and batches of 1,000 and 65,536 rows.
 
@@ -158,7 +158,7 @@ Scores are never rounded, in this comparison or anywhere else, so ties stay visi
 
 | Check | Jobs covered |
 |---|---|
-| Second gate: threads, repeats, row order, batches | 33 of 287, including all 23 Logistic Regression jobs |
+| Second verification test: threads, repeats, row order, batches | 33 of 287, including all 23 Logistic Regression jobs |
 | Two full v2 runs compared by hash | All 276 binary jobs |
 | Rescored in v2 | 276 binary jobs. The 11 multiclass jobs were not rescored |
 
@@ -167,7 +167,7 @@ Scores are never rounded, in this comparison or anywhere else, so ties stay visi
 - Results cover one machine, one operating system and these pinned library versions.
 - Repeat counts show repeatability in these runs. They cannot prove it for every input.
 - The two full v2 runs compare hashes at only two thread settings, without row-order or batch tests.
-  Those tests ran on the 33 gate jobs alone.
+  Those tests ran on the 33 verification jobs alone.
 - The shuffle check used one seed.
-- `feature_set_columns` in the gate record always reads 0. It is an unused placeholder and no check
+- `feature_set_columns` in the verification record always reads 0. It is an unused placeholder and no check
   depends on it. The column counts above come from `feature_columns_counted`.

@@ -19,7 +19,7 @@ provisional target, and seeds 42, 43 and 44.
 | ID | Claim | Status | Supporting evidence | Evidence location | Scope and limitations |
 |---|---|---|---|---|---|
 | C1 | All 276 binary jobs reproduced identically across two full scoring v2 runs | Supported | 276 of 276 hash records match, at all threads and at 4 threads | `results/m5_v2/reproducibility.json` | Binary jobs only. The 11 multiclass jobs were not rescored. One machine, one OS, pinned libraries |
-| C2 | The second gate passed on 33 jobs, including all 23 Logistic Regression jobs | Supported | Each job gave 1 distinct score array in 15 runs, and row order and batch size changed nothing | `results/review/gate2_investigation.json`, `docs/scoring_semantics.md` | 33 of 287 jobs. The other 254 had no gate-level test. One shuffle seed. Repeats cannot prove behaviour for every input |
+| C2 | The second verification test passed on 33 jobs, including all 23 Logistic Regression jobs | Supported | Each job gave 1 distinct score array in 15 runs, and row order and batch size changed nothing | `results/review/gate2_investigation.json`, `docs/scoring_semantics.md` | 33 of 287 jobs. The other 254 had no equivalent verification test. One shuffle seed. Repeats cannot prove behaviour for every input |
 | C3 | Fixed-order Logistic Regression agrees with scikit-learn within the 1e-12 tolerance | Supported | Largest difference: 3.41 × 10^-13 on decision scores, 3.09 × 10^-14 on probabilities, in float64 | `results/review/gate2_investigation.json`, `docs/scoring_semantics.md` | Test rows of 23 jobs. It is a separate method, and its bytes differ from the library. Agreement does not guarantee identical flags |
 | C4 | Every count that changed between M5 and v2 is explained by flows tied with the threshold | Supported | 3 of 828 job and point pairs changed, and each M5 count lies between the `>` and `>=` counts at v2's threshold | `results/m5_v2/all_points_comparison.json` | Binary jobs only. Exact-sum proof ran on one job. The BLAS cause for Logistic Regression is inferred, not traced |
 | C5 | M4 and M5 evidence has not changed since it was protected | Qualified | 1,913 files verified before and after each review stage | `results/review/evidence_manifest.json` | The manifest was created after M5 finished, so it cannot show the files were unchanged before 2026-11-05 05:36 UTC. M5's package separately covers models, fit records, selections, configs and splits, but not results |
@@ -49,9 +49,9 @@ Do not write any of the following, in reports, slides or the demo:
 
 - Friday is a final test or blind test. <!-- wording: quoted -->
 - Any model shows robust detection of attacks, or of Portscan. <!-- wording: quoted -->
-- Random Forest is the approved model or the final selection. <!-- wording: quoted -->
+- Random Forest is the designated model or the final selection. <!-- wording: quoted -->
 - Flows are confirmed benign or confirmed attacks. No PCAP was inspected. <!-- wording: quoted -->
-- All 287 jobs passed the reproducibility gate.
+- All 287 jobs passed the reproducibility test.
 - The 1% target was consistently achieved on Friday.
 - The combined non-attack alert rate is a conventional FPR.
 - The 1% target is an instructor requirement, until that is verified.

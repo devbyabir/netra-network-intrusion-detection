@@ -53,6 +53,5 @@ bytes are checked against their recorded SHA-256 digests before use.
 All three examples exceeded the threshold. Their different scores demonstrate input-dependent
 inference in the interface. The flags carry no ground truth and provide no performance estimate.
 An analyst can use the score and threshold to understand why a flow entered the review queue.
-Local UI verification invoked Analyze Flow for each sample and checked the displayed result.
 The application does not inspect live network traffic. External lab validation and final model
 selection are outside the demonstrated scope.

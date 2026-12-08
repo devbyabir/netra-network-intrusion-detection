@@ -71,6 +71,6 @@ Isolation Forest is unchanged because it trains on benign flows only.
 
 ## 5. Decision boundary
 
-Under the approved plan, a changed choice is reported and goes no further. No alternative parameters
+Under the study protocol, a changed choice is reported and goes no further. No alternative parameters
 were scored on Friday, and M5 is not changed. Whether to use multi-seed selection in later work is
 to resolve model selection.
