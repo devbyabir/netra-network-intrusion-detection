@@ -8,13 +8,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
 
-import joblib
-import pandas as pd
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-
-from nids.data.features import get_feature_columns
-from nids.models.scoring import deterministic_scores
 
 KEY = "core__primary__binary__friday_calibrated__random_forest__primary__seed42"
 MODEL_HASH = "5f71c2e6e9f38ba0ef9ee603faf50234eedb79cec87f194fcab4706f787bfb37"
@@ -40,12 +34,18 @@ class Sandbox:
             root / "results/m5_v2/thresholds" / f"{KEY}.json", THRESHOLD_HASH
         )
         self.threshold = json.loads(thresholds)["fpr_0.01"]["threshold"]
+        import joblib
+        from nids.data.features import get_feature_columns
+
         self.model = joblib.load(io.BytesIO(data))
         self.columns = get_feature_columns("primary")
         if len(self.columns) != 77 or list(self.model.named_steps["select"].columns) != self.columns:
             raise ValueError("The verified model does not match the expected feature schema.")
 
     def analyze(self, sample):
+        import pandas as pd
+        from nids.models.scoring import deterministic_scores
+
         protocol, duration, forward, backward, size = sample
         seconds = duration / 1_000_000
         row = dict.fromkeys(self.columns, 0)
@@ -113,7 +113,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("artifact_root", type=Path, help="Original local NETRA project directory")
     args = parser.parse_args()
-    sandbox = Sandbox(args.artifact_root)
+    try:
+        sandbox = Sandbox(args.artifact_root)
+    except FileNotFoundError as error:
+        parser.exit(1, f'Sandbox artifact missing: {Path(error.filename).name}. '
+                    'Provide the verified model and threshold files.\n')
+    except (ImportError, OSError, ValueError) as error:
+        parser.exit(1, f'Sandbox could not start: {error}\n')
     window = tk.Tk()
     build_window(window, sandbox)
     window.mainloop()
