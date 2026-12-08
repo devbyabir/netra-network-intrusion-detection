@@ -1,6 +1,6 @@
 """Test a candidate fix for the failed gate on Logistic Regression.
 
-The gate's own record is not changed, so this cannot unblock scoring v2. It gives the owner evidence
+The gate's own record is not changed, so this cannot unblock scoring v2. It provides evidence
 for a decision. Run with: python -m nids.review.linear_candidate --threads 4 --output path.json
 """
 

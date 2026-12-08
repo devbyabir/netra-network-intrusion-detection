@@ -73,4 +73,4 @@ Isolation Forest is unchanged because it trains on benign flows only.
 
 Under the approved plan, a changed choice is reported and goes no further. No alternative parameters
 were scored on Friday, and M5 is not changed. Whether to use multi-seed selection in later work is
-for the owner to decide.
+to resolve model selection.

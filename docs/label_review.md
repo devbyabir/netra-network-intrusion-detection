@@ -105,7 +105,7 @@ contain them, so they will be out of distribution and must be handled and report
 labelled BENIGN, and 635 have two packets.
 
 **Documented:** the pull request says flow direction can be inverted when packets arrive out
-of order. The repository owner said a tool fix addressed the cause, and the pull request's
+of order. The upstream maintainer said a tool fix addressed the cause, and the pull request's
 author disagreed. **Unresolved.**
 
 **Treatment:** labels stay unchanged. These 644 flows are possible label noise, equal to

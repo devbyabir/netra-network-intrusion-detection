@@ -36,7 +36,7 @@ WHOLE_WEEK_COUNT = "1,129"
 QUOTED_MARKER = "<!-- wording: quoted -->"
 
 # M3's design text uses "confirmed" for the Attempted split. It is older than the review, and the
-# owner's rule covers new claims. These two lines are listed so that a new one still fails.
+# wording check applies to new claims. These two lines are listed so that a new one still fails.
 HISTORICAL_LINES = {
     "docs/preprocessing_design.md": [
         "Confirmed attacks not split",

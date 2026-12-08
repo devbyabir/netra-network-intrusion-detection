@@ -1,7 +1,7 @@
 # Preprocessing and Experimental Design
 
 **Status:** implemented in Milestone 3, and conditionally approved in the Milestone 3 review.
-Numbers come from run `20261104T165700Z`, shown in full in [split_tables.md](split_tables.md).
+Numbers come from run `20261104T165700Z`, shown in full in the generated split tables.
 Model results are in [m4_result_tables.md](m4_result_tables.md).
 
 ## 1. Approved decisions
@@ -150,7 +150,7 @@ one gap, so all blocks shrink together until the test block keeps its share.
   test it. `DoS GoldenEye` has a larger test block than training block, because the attack lasts
   only 10 minutes.
 - Boundaries, counts and removed flows per group are saved in the split summary, and shown in
-  [split_tables.md](split_tables.md).
+  the generated split tables.
 
 **Limitations:**
 
@@ -230,11 +230,11 @@ like one refused connection.
 impression. Portscan flows match benign patterns, but those patterns are rare in benign traffic:
 the two patterns holding 157,795 scans match only 1,129 true benign flows across the whole week.
 Scans are not typical of benign traffic. A flow with these values is simply not unique to scans.
-See [M04-baselines.md](milestones/M04-baselines.md).
+See [baseline results](m4_result_tables.md).
 
 **Future extension, not in the primary architecture:** source-level aggregation, such as distinct
 destination ports per source in a time window, would describe the behaviour that defines a scan.
-It would need its own leakage review and owner approval.
+It would need a separate assessment for data leakage.
 
 ## 9. Claims this design supports
 

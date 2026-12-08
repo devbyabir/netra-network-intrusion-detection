@@ -1,7 +1,7 @@
 # Dataset Audit Report: Improved CIC-IDS-2017
 
 **Audit run:** `20261104T154441Z`, saved in `results/audit/`. Full tables are in
-[dataset_audit_tables.md](dataset_audit_tables.md), generated from that run.
+the generated dataset audit tables, generated from that run.
 **Dataset SHA-256:** `97fdb91d339e2d8cf5627f981b831e5e7e400b981c58181c451a38fd03c48883`
 **Scope:** description only. No model was trained and no data was changed.
 

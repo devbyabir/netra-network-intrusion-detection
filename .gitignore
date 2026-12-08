@@ -43,10 +43,7 @@ Thumbs.db
 desktop.ini
 ~$*
 
-# Local Claude Code settings
-.claude/settings.local.json
 
 # Local dependencies and workflow files
 venv/
 node_modules/
-.masels/

@@ -1,6 +1,6 @@
 # Scoring Semantics and Threshold Ties
 
-**Status:** the first gate failed on Logistic Regression. The owner approved a fixed-order scoring
+**Status:** the first gate failed on Logistic Regression. The study adopted a fixed-order scoring
 method for that model, and a stricter second gate then passed on all 33 jobs. Raw results:
 `results/review/tie_investigation.json` (first gate, unchanged), `results/review/linear_candidate.json`
 and `results/review/gate2_investigation.json`. M5 results are unchanged.
@@ -81,7 +81,7 @@ The last rows show why the rule must be explicit. Under `>=`, a constant model f
 ## 6. Logistic Regression method
 
 The method is named `fixed_order_linear` in every result. It starts from the intercept and adds
-feature terms one at a time, in column order. The candidate test below came first, and the owner
+feature terms one at a time, in column order. The candidate test below came first, and the study team
 then approved adoption. It replaces no M5 result: M5 stays as saved, and v2 is a separate version.
 
 | Job | Runs | Identical | Row order and batches | Largest difference from library | FP |
