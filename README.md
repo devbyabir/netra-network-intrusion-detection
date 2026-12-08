@@ -23,3 +23,10 @@ For Streamlit Community Cloud, select branch `main` and entrypoint `apps/netra_p
 - [Evidence and limitations](docs/claims_register.md)
 
 The research source and configuration are provided for inspection. Raw data, captures, fitted models and generated run outputs are excluded from this release.
+
+## Run the local Model Sandbox
+
+From this repository in PowerShell, run `./run-sandbox.ps1 -ProjectRoot '<original NETRA project path>'`.
+The launcher uses the existing research environment and its local, hash-verified model and threshold artifacts.
+Select one of the three synthetic flows and click **Analyze Flow** to see its score, threshold and flag.
+The Streamlit Preview and local Sandbox have separate entrypoints.

@@ -34,3 +34,25 @@ The Command Center summarizes the fixture records. Network Traffic Analytics vis
 ## 5. Conclusion
 
 The course submission delivers the offline benchmark analysis and an interactive interface demonstration. The benchmark documents how split design, threshold choice and feature sensitivity affect interpretation. Its conclusions apply to the evaluated testbed and diagnostic splits. The interface demonstrates how recorded flow and alert information can be presented for inspection.
+
+## Appendix A. Local Model Sandbox
+
+The local Sandbox accepts one of three independently designed synthetic flow examples. Each example
+supplies protocol, duration, directional packet counts and a fixed packet size. It expands these
+values into the model's 77-column schema. Derived fields include packet and byte rates. Unspecified
+example features are set to zero. The retained fitted pipeline provides preprocessing, and the
+Random Forest is scored in a fixed order using its recorded M5 threshold. Model and threshold
+bytes are checked against their recorded SHA-256 digests before use.
+
+| Synthetic input | Score | Threshold | Output |
+| --- | ---: | ---: | --- |
+| Small UDP exchange | 0.09082212 | 0.01891298 | Flagged |
+| Sustained UDP exchange | 0.25274202 | 0.01891298 | Flagged |
+| Short TCP observation | 0.06852643 | 0.01891298 | Flagged |
+
+All three examples exceeded the threshold. Their different scores demonstrate input-dependent
+inference in the interface. The flags carry no ground truth and provide no performance estimate.
+An analyst can use the score and threshold to understand why a flow entered the review queue.
+Local UI verification invoked Analyze Flow for each sample and checked the displayed result.
+The application does not inspect live network traffic. External lab validation and final model
+selection are outside the demonstrated scope.
