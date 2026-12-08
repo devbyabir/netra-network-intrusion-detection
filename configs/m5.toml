@@ -1,0 +1,130 @@
+# Milestone 4 corrections and Milestone 5 experiments. Hashed into the frozen package.
+# M4's configs/models.toml is kept unchanged as the historical record.
+
+[run]
+seeds = [42, 43, 44]
+# These gave identical results across seeds in M4, so one seed is enough.
+deterministic_models = ["majority_class", "logistic_regression"]
+reference_seeds = [42]
+reference_splits = ["random"]
+binary_splits = ["friday_holdout", "friday_calibrated", "time_blocked_gap120", "random"]
+multiclass_splits = ["time_blocked_gap120"]
+fpr_budgets = [0.01, 0.001]
+primary_fpr_budget = 0.01
+base_rates = [0.01, 0.001]
+
+[gap_sensitivity]
+model = "hist_gradient_boosting"
+parameters_from = "time_blocked_gap120"
+splits = ["time_blocked_gap0", "time_blocked_gap300", "time_blocked_gap600"]
+
+# How thresholds are set for each split. The same fitted model always sets its own thresholds,
+# on rows it never saw. Nothing is refitted afterwards.
+[calibration]
+friday_calibrated = "Independent block: final 25% of each Thursday group, after a 120 s gap"
+friday_holdout = "Independent day: all of Thursday, with Thursday unseen in training"
+time_blocked = "Independent block: validation block of each group, after the stated gap"
+leave_out = "Independent block: time-blocked validation, without the held-out family"
+random = "Random validation rows. Reference only"
+
+[selection.friday]
+applies_to = ["friday_holdout", "friday_calibrated"]
+windows = [
+    { name = "train_mon_tue_validate_wed", train_days = ["monday", "tuesday"], validation_days = ["wednesday"] },
+    { name = "train_mon_to_wed_validate_thu", train_days = ["monday", "tuesday", "wednesday"], validation_days = ["thursday"] },
+    { name = "calibrated_late_thursday", split = "friday_calibrated" },
+]
+
+[models.majority_class]
+tasks = ["binary", "multiclass"]
+
+[models.single_feature]
+tasks = ["binary", "multiclass"]
+selection_sample_rows = 200000
+binary_max_depth = 3
+multiclass_max_depth = 6
+
+[models.logistic_regression]
+tasks = ["binary", "multiclass"]
+fixed = { max_iter = 2000, class_weight = "balanced" }
+grid = { C = [0.01, 1.0] }
+
+[models.random_forest]
+tasks = ["binary", "multiclass"]
+fixed = { n_estimators = 100, min_samples_leaf = 5, max_samples = 0.25, class_weight = "balanced_subsample", n_jobs = -1 }
+grid = { max_depth = [12, 20] }
+
+[models.hist_gradient_boosting]
+tasks = ["binary", "multiclass"]
+fixed = { class_weight = "balanced", early_stopping = false }
+grid = { max_iter = [100, 200], max_leaf_nodes = [31] }
+
+[models.isolation_forest]
+tasks = ["binary"]
+fixed = { n_estimators = 100, n_jobs = -1 }
+grid = { max_samples = [256, 4096] }
+
+[[experiments]]
+name = "core"
+task = "binary"
+scenarios = ["primary"]
+splits = ["friday_calibrated", "friday_holdout", "time_blocked_gap120", "random"]
+models = ["majority_class", "single_feature", "logistic_regression", "random_forest", "hist_gradient_boosting", "isolation_forest"]
+feature_sets = ["primary"]
+
+[[experiments]]
+name = "multiclass"
+task = "multiclass"
+scenarios = ["primary"]
+splits = ["time_blocked_gap120"]
+models = ["majority_class", "single_feature", "logistic_regression", "random_forest", "hist_gradient_boosting"]
+feature_sets = ["primary"]
+
+[[experiments]]
+name = "gap_sensitivity"
+task = "binary"
+scenarios = ["primary"]
+splits = ["time_blocked_gap0", "time_blocked_gap300", "time_blocked_gap600"]
+models = ["hist_gradient_boosting"]
+feature_sets = ["primary"]
+seeds = [42]
+
+[[experiments]]
+name = "protocol_ablation"
+task = "binary"
+scenarios = ["primary"]
+splits = ["friday_calibrated", "friday_holdout", "time_blocked_gap120"]
+models = ["logistic_regression", "random_forest", "hist_gradient_boosting"]
+feature_sets = ["primary_no_protocol"]
+
+[[experiments]]
+name = "feature_ablation"
+task = "binary"
+scenarios = ["primary"]
+splits = ["friday_calibrated", "friday_holdout", "time_blocked_gap120"]
+models = ["random_forest", "hist_gradient_boosting"]
+feature_sets = ["strict", "no_timing", "timing_only", "with_destination_port"]
+
+[[experiments]]
+name = "attempted_sensitivity"
+task = "binary"
+scenarios = ["attempted_excluded", "attempted_category_specific"]
+splits = ["friday_calibrated", "time_blocked_gap120"]
+models = ["logistic_regression", "random_forest", "hist_gradient_boosting"]
+feature_sets = ["primary"]
+
+[[experiments]]
+name = "protocol_zero_sensitivity"
+task = "binary"
+scenarios = ["protocol_zero_included"]
+splits = ["friday_calibrated", "time_blocked_gap120"]
+models = ["logistic_regression", "random_forest", "hist_gradient_boosting"]
+feature_sets = ["primary"]
+
+[[experiments]]
+name = "leave_family_out"
+task = "binary"
+scenarios = ["primary"]
+splits = ["leave_out_*"]
+models = ["logistic_regression", "random_forest", "hist_gradient_boosting", "isolation_forest"]
+feature_sets = ["primary"]

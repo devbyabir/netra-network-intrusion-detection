@@ -1,0 +1,15 @@
+# Sensitivity analysis of Friday parameter selection. M5's selection records stay unchanged.
+# No Friday row is read. The variants below were fixed before any of them was run.
+
+[run]
+seeds = [42, 43, 44]
+single_seed_models = ["logistic_regression"]
+models = ["random_forest", "hist_gradient_boosting", "logistic_regression", "isolation_forest"]
+# A family needs this many validation flows to enter per-family averaging.
+minimum_family_flows = 100
+
+# The window whose training rows lose this label, so it measures transfer instead of the same run.
+[held_out_window]
+source = "calibrated_late_thursday"
+name = "late_thursday_scans_held_out"
+held_out_labels = ["Infiltration - Portscan"]

@@ -1,0 +1,47 @@
+# Datasets and captures: never commit these (see data/README.md)
+data/raw/*
+data/interim/*
+data/processed/*
+data/lab/*
+!data/**/.gitkeep
+*.pcap
+*.pcapng
+*.cap
+*.parquet
+*.zip
+
+# Generated models and run outputs
+models/*
+!models/.gitkeep
+results/*
+!results/.gitkeep
+*.joblib
+*.pkl
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors and operating system
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+~$*
+
+# Local Claude Code settings
+.claude/settings.local.json

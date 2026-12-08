@@ -1,0 +1,15 @@
+{
+  "source": "illustrative",
+  "model_output": false,
+  "flows": [
+    {"id": "EX-01", "time": "2026-11-10T08:05:00Z", "origin": "192.0.2.12", "destination": "198.51.100.20", "protocol": "TCP", "bytes": 1240, "severity": "Low", "alert": ""},
+    {"id": "EX-02", "time": "2026-11-10T08:27:00Z", "origin": "192.0.2.16", "destination": "198.51.100.22", "protocol": "UDP", "bytes": 440, "severity": "Low", "alert": ""},
+    {"id": "EX-03", "time": "2026-11-10T09:04:00Z", "origin": "192.0.2.24", "destination": "198.51.100.20", "protocol": "TCP", "bytes": 9120, "severity": "High", "alert": "Example repeated connection attempts"},
+    {"id": "EX-04", "time": "2026-11-10T09:16:00Z", "origin": "192.0.2.25", "destination": "203.0.113.40", "protocol": "ICMP", "bytes": 336, "severity": "Elevated", "alert": "Example burst of echo requests"},
+    {"id": "EX-05", "time": "2026-11-10T09:42:00Z", "origin": "192.0.2.12", "destination": "198.51.100.22", "protocol": "UDP", "bytes": 512, "severity": "Low", "alert": ""},
+    {"id": "EX-06", "time": "2026-11-10T10:07:00Z", "origin": "192.0.2.30", "destination": "203.0.113.42", "protocol": "TCP", "bytes": 1900, "severity": "Low", "alert": ""},
+    {"id": "EX-07", "time": "2026-11-10T11:12:00Z", "origin": "192.0.2.24", "destination": "198.51.100.23", "protocol": "TCP", "bytes": 8040, "severity": "High", "alert": "Example connection fan-out"},
+    {"id": "EX-08", "time": "2026-11-10T11:30:00Z", "origin": "192.0.2.18", "destination": "203.0.113.40", "protocol": "UDP", "bytes": 1570, "severity": "Elevated", "alert": "Example larger-than-usual datagram"},
+    {"id": "EX-09", "time": "2026-11-10T11:48:00Z", "origin": "192.0.2.27", "destination": "203.0.113.42", "protocol": "ICMP", "bytes": 84, "severity": "Low", "alert": ""}
+  ]
+}

@@ -1,0 +1,45 @@
+# Experiments behind the scoring review. M5's configs stay unchanged.
+
+[gate]
+repeats = 5
+# 0 means every available thread.
+thread_counts = [1, 4, 0]
+shuffle_seed = 42
+batch_rows = [1000, 65536]
+
+# Known tie cases first, then one or more jobs per other model type.
+[gate.jobs]
+random_forest = [
+    "feature_ablation__primary__binary__time_blocked_gap120__random_forest__no_timing__seed43",
+    "protocol_ablation__primary__binary__friday_holdout__random_forest__primary_no_protocol__seed42",
+    "leave_family_out__primary__binary__leave_out_dos_and_ddos__random_forest__primary__seed43",
+    "core__primary__binary__friday_holdout__random_forest__primary__seed43",
+    "core__primary__binary__friday_calibrated__random_forest__primary__seed42",
+]
+hist_gradient_boosting = [
+    "core__primary__binary__random__hist_gradient_boosting__primary__seed42",
+    "core__primary__binary__friday_calibrated__hist_gradient_boosting__primary__seed43",
+]
+logistic_regression = [
+    "leave_family_out__primary__binary__leave_out_dos_and_ddos__logistic_regression__primary__seed42",
+    "core__primary__binary__friday_calibrated__logistic_regression__primary__seed42",
+]
+isolation_forest = [
+    "core__primary__binary__friday_calibrated__isolation_forest__primary__seed42",
+]
+single_feature = [
+    "core__primary__binary__friday_calibrated__single_feature__primary__seed42",
+]
+majority_class = [
+    "core__primary__binary__friday_calibrated__majority_class__primary__seed42",
+]
+
+# Fixed before the second gate ran. A float64 sum of about 80 terms carries rounding error
+# near 1e-14 of its size, so these leave room for that and no more.
+[tolerances]
+decision_relative = 1e-12
+probability = 1e-12
+
+[exact_sum]
+# The largest known tie case, used for the exact-summation reference.
+job = "feature_ablation__primary__binary__time_blocked_gap120__random_forest__no_timing__seed43"

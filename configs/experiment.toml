@@ -1,0 +1,48 @@
+# Experiment policy approved in the Milestone 2 review. See docs/preprocessing_design.md.
+# Every value here is recorded by hash in each run's manifest.
+
+# How each scenario treats Attempted flows and Protocol 0 records.
+# attempted: relabel_benign | exclude | category_specific
+# protocol_zero: exclude | include
+[scenarios.primary]
+attempted = "relabel_benign"  # The dataset authors' recommendation.
+protocol_zero = "exclude"
+
+[scenarios.attempted_excluded]
+attempted = "exclude"
+protocol_zero = "exclude"
+
+[scenarios.attempted_category_specific]
+attempted = "category_specific"
+# 1 = Port/System closed: infected hosts still trying to reach their controller.
+# 6 = Target System Unresponsive: attack traffic the overloaded target could not answer.
+attack_categories = [1, 6]
+protocol_zero = "exclude"
+
+[scenarios.protocol_zero_included]
+attempted = "relabel_benign"
+protocol_zero = "include"
+
+[features]
+primary_set = "primary"
+
+[splits]
+train_share = 0.6
+validation_share = 0.2
+# Flow timestamps mark the start, and flows last up to 120 seconds, so a shorter gap
+# would let a training flow overlap the first flows after the boundary.
+default_gap_seconds = 120
+gap_sensitivity_seconds = [0, 120, 300, 600]
+train_days = ["monday", "tuesday", "wednesday"]
+validation_days = ["thursday"]
+test_days = ["friday"]
+# friday_calibrated keeps the final share of each Thursday group for threshold calibration.
+calibration_share = 0.25
+
+[multiclass]
+# Exploratory minimum only. Classes below low_confidence_flows are always flagged.
+min_test_flows = 30
+low_confidence_flows = 100
+
+[leave_family_out]
+joint_holdouts = [["DoS", "DDoS"]]

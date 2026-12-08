@@ -1,0 +1,47 @@
+# Milestone 4 baseline experiments. Every value is hashed into each run's manifest.
+
+[run]
+seeds = [42, 43, 44]
+reference_seeds = [42]  # The random split is reference only, so one seed is enough.
+reference_splits = ["random"]
+binary_splits = ["friday_holdout", "time_blocked_gap120", "random"]
+multiclass_splits = ["time_blocked_gap120"]
+# Thresholds: the score that keeps validation false positives within each budget.
+fpr_budgets = [0.01, 0.001]
+primary_fpr_budget = 0.01
+# Precision is also restated at these attack rates, because the test mix is unrealistic.
+base_rates = [0.01, 0.001]
+
+[gap_sensitivity]
+model = "hist_gradient_boosting"
+parameters_from = "time_blocked_gap120"
+splits = ["time_blocked_gap0", "time_blocked_gap300", "time_blocked_gap600"]
+
+[models.majority_class]
+tasks = ["binary", "multiclass"]
+
+[models.single_feature]
+tasks = ["binary", "multiclass"]
+selection_sample_rows = 200000
+binary_max_depth = 3
+multiclass_max_depth = 6
+
+[models.logistic_regression]
+tasks = ["binary", "multiclass"]
+fixed = { max_iter = 200, class_weight = "balanced" }
+grid = { C = [0.01, 1.0] }
+
+[models.random_forest]
+tasks = ["binary", "multiclass"]
+fixed = { n_estimators = 100, min_samples_leaf = 5, max_samples = 0.25, class_weight = "balanced_subsample", n_jobs = -1 }
+grid = { max_depth = [12, 20] }
+
+[models.hist_gradient_boosting]
+tasks = ["binary", "multiclass"]
+fixed = { class_weight = "balanced", early_stopping = false }
+grid = { max_iter = [100, 200], max_leaf_nodes = [31] }
+
+[models.isolation_forest]
+tasks = ["binary"]
+fixed = { n_estimators = 100, n_jobs = -1 }
+grid = { max_samples = [256, 4096] }
