@@ -47,3 +47,8 @@ desktop.ini
 # Local dependencies and workflow files
 venv/
 node_modules/
+
+# Bundle only the recorded Live Test artifacts.
+apps/netra_preview/model/*
+!apps/netra_preview/model/core__primary__binary__friday_calibrated__random_forest__primary__seed42.joblib
+!apps/netra_preview/model/core__primary__binary__friday_calibrated__random_forest__primary__seed42.json

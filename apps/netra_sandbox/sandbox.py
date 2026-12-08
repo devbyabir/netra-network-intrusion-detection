@@ -5,8 +5,6 @@ import io
 import json
 import sys
 from pathlib import Path
-import tkinter as tk
-from tkinter import ttk
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
@@ -28,11 +26,13 @@ def verified_bytes(path, expected):
 
 
 class Sandbox:
-    def __init__(self, root):
-        data = verified_bytes(root / "models/m5" / f"{KEY}.joblib", MODEL_HASH)
-        thresholds = verified_bytes(
-            root / "results/m5_v2/thresholds" / f"{KEY}.json", THRESHOLD_HASH
+    def __init__(self, root, *, model_dir=None):
+        model_dir, threshold_dir = (
+            (root / "models/m5", root / "results/m5_v2/thresholds")
+            if model_dir is None else (model_dir, model_dir)
         )
+        data = verified_bytes(model_dir / f"{KEY}.joblib", MODEL_HASH)
+        thresholds = verified_bytes(threshold_dir / f"{KEY}.json", THRESHOLD_HASH)
         self.threshold = json.loads(thresholds)["fpr_0.01"]["threshold"]
         import joblib
         from nids.data.features import get_feature_columns
@@ -75,6 +75,8 @@ class Sandbox:
 
 
 def build_window(window, sandbox):
+    from tkinter import ttk
+
     window.title("NETRA | Model Sandbox")
     window.minsize(650, 340)
     panel = ttk.Frame(window, padding=24)
@@ -110,6 +112,8 @@ def build_window(window, sandbox):
 
 
 def main():
+    import tkinter as tk
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("artifact_root", type=Path, help="Original local NETRA project directory")
     args = parser.parse_args()

@@ -1,0 +1,17 @@
+{
+  "best_f1": {
+    "threshold": 0.5344476556632621,
+    "validation_fpr": 9.65863620056848e-05,
+    "validation_recall": 0.9982757661716447
+  },
+  "fpr_0.001": {
+    "threshold": 0.18082862996610705,
+    "validation_fpr": 0.0009934597234870436,
+    "validation_recall": 0.999888759107848
+  },
+  "fpr_0.01": {
+    "threshold": 0.018912976645666883,
+    "validation_fpr": 0.009989789441730828,
+    "validation_recall": 1.0
+  }
+}

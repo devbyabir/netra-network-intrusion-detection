@@ -29,7 +29,7 @@ See the [scoring tables](m5_v2_result_tables.md) and [claims register](claims_re
 
 ## 4. Interface and use
 
-The Command Center summarizes the fixture records. Network Traffic Analytics visualizes their distributions. Threat Alerts displays illustrative alert records. Flow Explorer filters records by endpoint or flow ID, protocol, and severity. Users can switch between light and dark appearance. Each view identifies the data as illustrative. The live interface scope is visual exploration and does not include model inference, packet capture or dataset uploads.
+The Command Center summarizes the fixture records. Network Traffic Analytics visualizes their distributions. Threat Alerts displays illustrative alert records. Flow Explorer filters records by endpoint or flow ID, protocol, and severity. Users can switch between light and dark appearance. Each view identifies the data as illustrative. The dashboard views use illustrative records. The separate Live Test page runs the bundled M5 model on synthetic inputs and displays the score, threshold and review flag. The website does not capture packets or accept dataset uploads.
 
 ## 5. Conclusion
 
